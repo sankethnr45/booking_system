@@ -4,15 +4,13 @@ services:
 
   app:
     build: .
-    deploy:
-        replicas: 3
     ports:
-      - "8000:8000"
+      - "8001:8000"
     depends_on:
       - db
       - redis
     environment:
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/flight_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5433/flight_db
       - REDIS_HOST=redis
     
 
@@ -24,7 +22,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: flight_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   redis:
     image: redis:7
